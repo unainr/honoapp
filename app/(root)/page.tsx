@@ -1,12 +1,9 @@
-import { ChatForm } from "@/components/chat-form";
-import { ChatList } from "@/components/chat-llist";
-import Image from "next/image";
+import { CreateStoreForm } from "@/modules/store/view/ui/components/form-store";
 
 export default function Home() {
   return (
-   <div className="flex flex-col items-center justify-center h-screen gap-4">
-   <ChatForm/>
-   <ChatList/>
-   </div>
+  <div className="flex flex-col items-center justify-center min-h-screen py-2">
+  <CreateStoreForm/>
+  </div>
   );
 }

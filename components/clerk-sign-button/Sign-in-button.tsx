@@ -1,4 +1,5 @@
 "use client";
+import { Show, SignInButton, UserButton } from "@clerk/nextjs";
 import { Button } from "../ui/button";
 import Link from "next/link";
 // import { Show, SignInButton, UserButton } from "@clerk/nextjs";
@@ -6,7 +7,7 @@ import Link from "next/link";
 export const SignInButtonClerk = () => {
 	return (
 		<>
-			{/* <Show when="signed-out">
+			<Show when="signed-out">
 				<SignInButton>
 					<Button variant={'primary'} asChild >
 						<Link href="/sign-in">Get Started</Link>
@@ -19,7 +20,7 @@ export const SignInButtonClerk = () => {
 				<Button variant={'primary'} className="rounded-none" asChild>
 					<Link href="/dashboard/draw">Dashboard</Link>
 				</Button>
-			</Show> */}
+			</Show>
 		</>
 	);
 };
