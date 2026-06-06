@@ -38,22 +38,13 @@ export const products = pgTable("products", {
   stock: integer("stock").default(0),
   isActive: boolean("is_active").default(true),
   widgetEnabled: boolean("widget_enabled").default(false),
-  widgetStyle: jsonb("widget_style"),       // replaces widgets table
+  widgetStyle: jsonb("widget_style"),
+  images: jsonb("images").$type<{ url: string; order: number }[]>().default([]),
   aiDescription: text("ai_description"),
-  aiTags: jsonb("ai_tags"),
+  aiTags: jsonb("ai_tags").$type<string[]>().default([]),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow().$onUpdate(() => new Date()),
-});
-
-// ── product images ────────────────────────────────────────
-export const productImages = pgTable("product_images", {
-  id: uuid("id").defaultRandom().primaryKey(),
-  productId: uuid("product_id")
-    .references(() => products.id, { onDelete: "cascade" })
-    .notNull(),
-  url: text("url").notNull(),
-  order: integer("order").default(0),
-});
+})
 
 // ── shareable + embeddable link (one per product) ─────────
 export const productLinks = pgTable("product_links", {

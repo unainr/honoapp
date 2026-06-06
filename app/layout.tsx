@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 import { Toaster } from "@/components/ui/sonner";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import { ClerkProvider } from "@clerk/nextjs";
+import { TooltipProvider } from "@/components/ui/tooltip";
 
 const figtree = Figtree({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -49,7 +50,8 @@ export default function RootLayout({
 						enableSystem
 						disableTransitionOnChange>
 						<QueryProviders>
-							{children}
+							<TooltipProvider>{children}</TooltipProvider>
+
 							<Toaster />
 						</QueryProviders>
 					</ThemeProvider>
