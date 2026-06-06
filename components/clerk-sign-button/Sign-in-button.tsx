@@ -18,7 +18,7 @@ export const SignInButtonClerk = () => {
 			<Show when="signed-in">
 				<UserButton />
 				<Button variant={'primary'} className="rounded-none" asChild>
-					<Link href="/dashboard/draw">Dashboard</Link>
+					<Link href="/dashboard">Dashboard</Link>
 				</Button>
 			</Show>
 		</>

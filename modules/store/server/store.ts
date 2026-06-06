@@ -6,15 +6,11 @@ import { Hono } from "hono";
 import { z } from "zod";
 import { clerkMiddleware, getAuth } from "@clerk/hono";
 import { createMiddleware } from "hono/factory";
-import { eq } from "drizzle-orm";
+import { eq ,and} from "drizzle-orm";
+import { storeSchema } from "./schema";
 
 // schame
-const storeSchema = z.object({
-	name: z.string(),
 
-	description: z.string().optional(),
-	logo: z.string().optional(),
-});
 // ─── auth middleware ──────────────────────────────────────────────────────────
 
 const requireAuth = createMiddleware<{
@@ -41,13 +37,21 @@ const app = new Hono()
 			.select()
 			.from(stores)
 			.where(eq(stores.clerkUserId, userId));
-		if (result.length === 0) return c.json({ message: "No stores found" });
 		return c.json(result);
+	})
+	.get("/:slug", zValidator("param", z.object({ slug: z.string() })),requireAuth, async (c) => {
+		const userId = c.get("userId");
+		const { slug: Storeslug } = await c.req.valid("param");
+		const [store] = await db
+			.select()
+			.from(stores)
+			.where(and(eq(stores.slug, Storeslug), eq(stores.clerkUserId, userId)));
+		if (!store) return c.json({ message: "Store not found" }, 404);
+		return c.json(store);
 	})
 	// post api
 	.post("/", requireAuth, zValidator("json", storeSchema), async (c) => {
 		const userId = c.get("userId");
-		if (!userId) return c.json({ message: "Unauthorized" }, 401);
 		const { name, description, logo } = await c.req.valid("json");
 		const slug = generateSlug(name);
 		const [data] = await db
@@ -55,6 +59,7 @@ const app = new Hono()
 			.values({ clerkUserId: userId, name, slug, description, logo })
 			.returning();
 		return c.json(data, 201);
-	});
+	})
+	
 
 export default app;
